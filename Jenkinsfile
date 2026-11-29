@@ -37,6 +37,21 @@ pipeline {
                 }
             }
 
+        
+        stage('Generate Build Version') {
+            steps {
+                script {
+                    env.APP_VERSION = sh(
+                        script: 'python3 scripts/generate_version.py',
+                        returnStdout: true
+                    ).trim()
+
+                    echo "Application version: ${env.APP_VERSION}"
+                }
+            }
+        }
+
+
     }
 }
 
