@@ -13,11 +13,17 @@ pipeline {
             }
         }
 
-        stage('Verify Build Environment') {
+       stage('Verify Build Environment') {
             steps {
+                sh 'hostname'
+                sh 'whoami'
+                sh 'pwd'
+                sh 'which python3'
                 sh 'python3 --version'
                 sh 'pip3 --version'
-                sh 'whoami'
+                sh 'echo $PATH'
+                sh 'echo $BUILD_NUMBER'
+                sh 'echo $WORKSPACE'
             }
         }
 
@@ -48,6 +54,17 @@ pipeline {
 
                     echo "Application version: ${env.APP_VERSION}"
                 }
+            }
+            
+        }
+
+        stage('Generate Build Metadata') {
+            steps {
+                sh 'python3 scripts/generate_build_info.py'
+                sh 'cat build_info.json'
+
+                archiveArtifacts artifacts: 'build_info.json',
+                                fingerprint: true
             }
         }
 

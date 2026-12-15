@@ -1,0 +1,13 @@
+
+# Generated build artifacts
+build_info.json
+
+# Python virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Local environment variables
+.env

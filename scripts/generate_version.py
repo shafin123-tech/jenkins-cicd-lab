@@ -33,3 +33,4 @@ def get_version_tag():
 
 if __name__ == "__main__":
     print(get_version_tag())
+
