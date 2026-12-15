@@ -69,6 +69,17 @@ pipeline {
         }
 
 
+        stage('Package Artifact') {
+            steps {
+                sh 'python3 scripts/package_artifact.py'
+
+                archiveArtifacts artifacts: "dist/jenkins-cicd-lab-${env.APP_VERSION}.tar.gz",
+                                fingerprint: true
+            }
+        }
+
+
+
     }
 }
 
