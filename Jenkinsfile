@@ -78,6 +78,36 @@ pipeline {
             }
         }
 
+        stage('Generate and Verify Checksum') {
+        steps {
+            script {
+                def artifact = "dist/jenkins-cicd-lab-${env.APP_VERSION}.tar.gz"
+
+                sh "python3 scripts/generate_checksum.py --file '${artifact}'"
+
+                sh "python3 scripts/verify_checksum.py --file '${artifact}'"
+
+                archiveArtifacts artifacts: "${artifact}.sha256",
+                                fingerprint: true
+            }
+        }
+    }
+
+        stage('Generate and Verify Checksum') {
+            steps {
+                script {
+                    def artifact = "dist/jenkins-cicd-lab-${env.APP_VERSION}.tar.gz"
+
+                    sh "python3 scripts/generate_checksum.py --file '${artifact}'"
+
+                    sh "python3 scripts/verify_checksum.py --file '${artifact}'"
+
+                    archiveArtifacts artifacts: "${artifact}.sha256",
+                                    fingerprint: true
+                }
+            }
+    }
+
 
 
     }
