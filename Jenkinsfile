@@ -109,6 +109,13 @@ pipeline {
     }
 
 
+        stage('Build Docker Image') {
+            steps {
+                sh "docker build -t jenkins-cicd-lab:${env.APP_VERSION} ."
+            }
+        }
+
+
 
     }
 }
