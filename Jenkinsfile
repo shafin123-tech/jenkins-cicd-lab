@@ -99,5 +99,37 @@ pipeline {
             }
         }
 
+
+        
+        stage('Publish Docker Image') {
+            steps {
+                withCredentials([
+                    usernamePassword(
+                        credentialsId: 'ghcr-credentials',
+                        usernameVariable: 'GHCR_USERNAME',
+                        passwordVariable: 'GHCR_TOKEN'
+                    )
+                ]) {
+                    sh '''
+                        set +x
+
+                        export DOCKER_CONFIG=$(mktemp -d)
+                        trap 'docker logout ghcr.io >/dev/null 2>&1 || true; rm -rf "$DOCKER_CONFIG"' EXIT
+
+                        IMAGE="jenkins-cicd-lab:$APP_VERSION"
+                        REGISTRY_IMAGE="ghcr.io/shafin123-tech/$IMAGE"
+
+                        echo "$GHCR_TOKEN" | docker login ghcr.io \
+                            -u "$GHCR_USERNAME" --password-stdin
+
+                        docker tag "$IMAGE" "$REGISTRY_IMAGE"
+
+                        docker push "$REGISTRY_IMAGE"
+                    '''
+                }
+            }
+        }
+
+
   } // closes stages
 } //
