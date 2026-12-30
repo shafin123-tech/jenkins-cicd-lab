@@ -37,11 +37,23 @@ pipeline {
 
 
         stage('Install Dependencies') {
-                steps {
-                    sh '.venv/bin/python -m pip install -r requirements.txt'
-                    sh '.venv/bin/python -m pip check'
+            steps {
+                sh '.venv/bin/python -m pip install -r requirements-dev.txt'
+                sh '.venv/bin/python -m pip check'
+            }
+        }
+
+        stage('Run Tests') {
+            steps {
+                sh 'rm -f test-results.xml'
+                sh '.venv/bin/python -m pytest -v --junitxml=test-results.xml'
+            }
+            post {
+                always {
+                    junit 'test-results.xml'
                 }
             }
+        }
 
         
         stage('Generate Build Version') {
