@@ -11,3 +11,7 @@ __pycache__/
 
 # Local environment variables
 .env
+
+dist/
+.pytest_cache/
+test-results.xml
