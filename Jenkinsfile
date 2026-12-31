@@ -8,6 +8,14 @@ pipeline {
         pollSCM('H/2 * * * *')
     }
 
+    parameters {
+    booleanParam(
+        name: 'PUBLISH_IMAGE',
+        defaultValue: true,
+        description: 'Publish Docker image to GHCR'
+    )
+}
+
     stages {
         stage('Verify Agent') {
             steps {
@@ -118,6 +126,13 @@ pipeline {
 
         
         stage('Publish Docker Image') {
+
+             when {
+                expression {
+                    return params.PUBLISH_IMAGE
+                }
+                    }
+
             steps {
                 withCredentials([
                     usernamePassword(
